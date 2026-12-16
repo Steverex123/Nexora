@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora Labs</title>
+    <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg?v=2">
+    <link rel="icon" type="image/png" sizes="96x96" href="favicon/favicon-96x96.png?v=2">
+    <link rel="shortcut icon" href="favicon/favicon.ico?v=2">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png?v=2">
+    <link rel="manifest" href="favicon/site.webmanifest">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="is-loading">
+
+    <div class="page-loader" id="pageLoader" role="status" aria-label="Loading Nexora Labs">
+        <div class="page-loader-spinner" aria-hidden="true">
+            <span class="loader-dot"></span>
+            <span class="loader-dot"></span>
+            <span class="loader-dot"></span>
+            <span class="loader-dot"></span>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const loader = document.getElementById("pageLoader");
+            const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            const displayDuration = reducedMotion ? 1200 : 1800;
+
+            window.setTimeout(function () {
+                loader.classList.add("spinner-leaving");
+
+                window.setTimeout(function () {
+                    loader.classList.add("background-leaving");
+
+                    window.setTimeout(function () {
+                        loader.remove();
+                        document.body.classList.remove("is-loading");
+                    }, reducedMotion ? 20 : 650);
+                }, reducedMotion ? 20 : 380);
+            }, displayDuration);
+        })();
+    </script>
+
+    <div class="scroll-progress" role="progressbar" aria-label="Page scroll progress" aria-valuemin="0"
+        aria-valuemax="100" aria-valuenow="0">
+        <div class="scroll-progress-fill"></div>
+    </div>
+
+    <header class="header" id="header">
+
+        <div class="navbar" id="navbar">
+
+            <!-- Logo -->
+            <a href="#" class="logo">
+                <img src="assest/Logo.png" alt="Nexora Labs">
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="desktop-nav">
+                <a href="#services">Services</a>
+                <a href="#work">Our Work</a>
+                <a href="#about">About</a>
+            </nav>
+
+            <!-- CTA -->
+            <a href="#contact" class="contact-btn">
+                Contact Us <span>↗</span>
+            </a>
+
+            <!-- Hamburger -->
+            <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+
+        <button class="close-menu" id="closeMenu" aria-label="Close menu">
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="mobile-nav">
+            <a href="#services"><span>01</span> Services</a>
+            <a href="#work"><span>02</span> Our Work</a>
+            <a href="#faq"><span>03</span> About</a>
+        </nav>
+
+        <a href="#contact" class="mobile-contact">
+            Contact Us <span>↗</span>
+        </a>
+
+        <div class="menu-footer">
+            <p>Building what's next.</p>
+            <p>© Nexora Labs</p>
+        </div>
+
+    </div>
+
+    <div class="menu-overlay" id="menuOverlay"></div>
+
+
+    <!-- Demo Sections -->
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+
+                <h1>
+                    Products people love,<br>
+                    built in weeks.
+                </h1>
+
+                <p>
+                    A small studio designing and selling services and AI agents.
+                    The same hands from first sketch to launch.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#contact" class="hero-btn primary-btn">
+                        Start a Project
+                        <span class="btn-arrow">↗</span>
+                    </a>
+
+                    <a href="#work" class="hero-btn secondary-btn">
+                        See our Work
+                        <span>↗</span>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="service-spotlight" id="services">
+            <div class="service-spotlight-inner">
+                <div class="spotlight-heading">
+                    <p class="spotlight-eyebrow"><span aria-hidden="true">✦</span> Our services</p>
+                    <h2>Turn Your Ideas Into<br><span>Real-World</span> Impact</h2>
+                    <p class="spotlight-intro">
+                        From development to data, design to automation — we offer end-to-end
+                        digital solutions to help your business grow.
+                    </p>
+                </div>
+
+                <div class="spotlight-cards" aria-label="Our services">
+                    <a class="spotlight-card spotlight-card-qa"
+                        href="https://wa.me/923264243320?text=Service%20Name%3A%20Quality%20Assurance%0AService%20detail%3A%20Test.%20Improve.%20Deliver.%20Ensuring%20your%20product%20is%20reliable%20and%20bug-free."
+                        target="_blank" rel="noopener noreferrer"
+                        aria-label="Ask about Quality Assurance on WhatsApp">
+                        <span class="spotlight-number">01</span>
+                        <h3>Quality<br>Assurance</h3>
+                        <p>Test. Improve. Deliver. Ensuring your product is reliable and bug-free.</p>
+                        <span class="spotlight-arrow" aria-hidden="true">↗</span>
+                        <img class="spotlight-art" src="assest/01_quality_assurance_shield.png" alt=""
+                            aria-hidden="true" width="142" height="163" loading="lazy" decoding="async">
+                    </a>
+
+                    <a class="spotlight-card spotlight-card-data"
+                        href="https://wa.me/923264243320?text=Service%20Name%3A%20Data%20Analysis%0AService%20detail%3A%20Turn%20complex%20data%20into%20meaningful%20insights%20that%20drive%20decisions."
+                        target="_blank" rel="noopener noreferrer"
+                        aria-label="Ask about Data Analysis on WhatsApp">
+                        <span class="spotlight-number">02</span>
+                        <h3>Data<br>Analysis</h3>
+                        <p>Turn complex data into meaningful insights that drive decisions.</p>
+                        <span class="spotlight-arrow" aria-hidden="true">↗</span>
+                        <img class="spotlight-art" src="assest/02_data_analysis_chart.png" alt=""
+                            aria-hidden="true" width="170" height="164" loading="lazy" decoding="async">
+                    </a>
+
+                    <a class="spotlight-card spotlight-card-design spotlight-card-featured"
+                        href="https://wa.me/923264243320?text=Service%20Name%3A%20Graphic%20Design%0AService%20detail%3A%20Create%20stunning%20visuals%20that%20tell%20your%20brand%27s%20story%20effectively."
+                        target="_blank" rel="noopener noreferrer"
+                        aria-label="Ask about Graphic Design on WhatsApp">
+                        <span class="spotlight-number">03</span>
+                        <h3>Graphic<br>Design</h3>
+                        <p>Create stunning visuals that tell your brand's story effectively.</p>
+                        <span class="spotlight-arrow" aria-hidden="true">↗</span>
+                        <img class="spotlight-art" src="assest/03_graphic_design_pen_nib.png" alt=""
+                            aria-hidden="true" width="219" height="180" loading="lazy" decoding="async">
+                    </a>
+
+                    <a class="spotlight-card spotlight-card-erp"
+                        href="https://wa.me/923264243320?text=Service%20Name%3A%20ERP%20Solutions%0AService%20detail%3A%20Streamline%20your%20business%20operations%20with%20integrated%20systems."
+                        target="_blank" rel="noopener noreferrer"
+                        aria-label="Ask about ERP Solutions on WhatsApp">
+                        <span class="spotlight-number">04</span>
+                        <h3>ERP<br>Solutions</h3>
+                        <p>Streamline your business operations with integrated systems.</p>
+                        <span class="spotlight-arrow" aria-hidden="true">↗</span>
+                        <img class="spotlight-art" src="assest/04_erp_layers.png" alt="" aria-hidden="true"
+                            width="185" height="149" loading="lazy" decoding="async">
+                    </a>
+
+                    <a class="spotlight-card spotlight-card-ux"
+                        href="https://wa.me/923264243320?text=Service%20Name%3A%20UI%2FUX%0AService%20detail%3A%20Design%20intuitive%20experiences%20that%20users%20love."
+                        target="_blank" rel="noopener noreferrer"
+                        aria-label="Ask about UI/UX Design on WhatsApp">
+                        <span class="spotlight-number">05</span>
+                        <h3>UI/UX<br>Design</h3>
+                        <p>Design intuitive experiences that users love.</p>
+                        <span class="spotlight-arrow" aria-hidden="true">↗</span>
+                        <img class="spotlight-art" src="assest/05_ui_ux_interface_cursor.png" alt=""
+                            aria-hidden="true" width="183" height="152" loading="lazy" decoding="async">
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="selected-work" id="work">
+            <div class="selected-work-inner">
+                <p class="work-eyebrow">Selected work</p>
+                <h2 class="work-title">
+                    Things we've <span>shipped</span> lately
+                </h2>
+                <div class="work-list" id="workList">
+                    <div class="work-row">
+                        <span class="work-name">Electra</span>
+                        <span class="work-category">E-commerce Store, Development</span>
+                        <span class="work-meta">
+                            <span class="work-year">2026</span>
+                            <a class="work-image-link" href="https://github.com/Steverex123/Electra" target="_blank"
+                                rel="noopener noreferrer" aria-label="View Electra on GitHub">
+                                <img class="work-image" src="assest/ecom.jpg" alt="Electra e-commerce project preview"
+                                    width="420" height="236" loading="lazy" decoding="async">
+                            </a>
+                        </span>
+                    </div>
+                    <div class="work-row">
+                        <span class="work-name">Customer Chat Support</span>
+                        <span class="work-category">Automation, development</span>
+                        <span class="work-meta">
+                            <span class="work-year">2026</span>
+                            <a class="work-image-link" href="https://github.com/Steverex123/AI-Customer-Chat-Support"
+                                target="_blank" rel="noopener noreferrer"
+                                aria-label="View Customer Chat Support on GitHub">
+                                <img class="work-image" src="assest/customer.jpg"
+                                    alt="Customer Chat Support project preview" width="420" height="236" loading="lazy"
+                                    decoding="async">
+                            </a>
+                        </span>
+                    </div>
+                    <div class="work-row">
+                        <span class="work-name">Resume Tailoring</span>
+                        <span class="work-category">Automation, development</span>
+                        <span class="work-meta">
+                            <span class="work-year">2026</span>
+                            <a class="work-image-link" href="https://github.com/Steverex123/Resume-Tailoring"
+                                target="_blank" rel="noopener noreferrer" aria-label="View Resume Tailoring on GitHub">
+                                <img class="work-image" src="assest/resume.jpg" alt="Resume Tailoring project preview"
+                                    width="420" height="236" loading="lazy" decoding="async">
+                            </a>
+                        </span>
+                    </div>
+                    <div class="work-row">
+                        <span class="work-name">EmailChai</span>
+                        <span class="work-category">Email Automation, Development</span>
+                        <span class="work-meta">
+                            <span class="work-year">2026</span>
+                            <a class="work-image-link" href="https://github.com/Steverex123/EmailChai" target="_blank"
+                                rel="noopener noreferrer" aria-label="View EmailChai on GitHub">
+                                <img class="work-image" src="assest/saas.jpg"
+                                    alt="EmailChai email automation project preview" width="420" height="236"
+                                    loading="lazy" decoding="async">
+                            </a>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="word-reveal-section" aria-labelledby="wordRevealText" id="about">
+            <div class="word-reveal-inner">
+                <p class="word-reveal-text" id="wordRevealText">
+                    We help businesses grow through professional website development, intelligent AI solutions,
+                    and engaging video advertisements. From building your online presence to automating customer
+                    interactions and creating compelling ads, we turn your ideas into effective digital solutions.
+                </p>
+                <a href="#contact" class="hero-btn primary-btn word-reveal-cta">
+                    Start a Project
+                    <span class="btn-arrow">↗</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="faq-section" id="faq">
+            <div class="faq-inner">
+                <p class="faq-eyebrow">FAQ</p>
+                <h2 class="faq-title">Questions, <span>answered.</span></h2>
+
+                <div class="faq-list">
+                    <article class="faq-item active">
+                        <button class="faq-question" type="button" aria-expanded="true">
+                            <span>What kind of projects do you take on?</span>
+                            <span class="faq-icon" aria-hidden="true"></span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Web and mobile apps, landing pages, and AI agents, usually
+                                for early-stage teams who want something considered, not templated.</p>
+                        </div>
+                    </article>
+
+                    <article class="faq-item">
+                        <button class="faq-question" type="button" aria-expanded="false">
+                            <span>How long does a project take?</span>
+                            <span class="faq-icon" aria-hidden="true"></span>
+                        </button>
+                        <div class="faq-answer" hidden>
+                            <p>Most projects take between four and ten weeks, depending on scope, complexity,
+                                integrations and feedback turnaround.</p>
+                        </div>
+                    </article>
+
+                    <article class="faq-item">
+                        <button class="faq-question" type="button" aria-expanded="false">
+                            <span>Do you only build, or design too?</span>
+                            <span class="faq-icon" aria-hidden="true"></span>
+                        </button>
+                        <div class="faq-answer" hidden>
+                            <p>We handle strategy, UX and development and launch, giving you
+                                one team from first sketch to finished product.</p>
+                        </div>
+                    </article>
+
+                    <article class="faq-item">
+                        <button class="faq-question" type="button" aria-expanded="false">
+                            <span>What does it cost?</span>
+                            <span class="faq-icon" aria-hidden="true"></span>
+                        </button>
+                        <div class="faq-answer" hidden>
+                            <p>Projects are scoped around your goals and requirements. Contact us for a clear,
+                                fixed proposal with no unnecessary extras.</p>
+                        </div>
+                    </article>
+
+                    <article class="faq-item">
+                        <button class="faq-question" type="button" aria-expanded="false">
+                            <span>Can you work with our existing codebase?</span>
+                            <span class="faq-icon" aria-hidden="true"></span>
+                        </button>
+                        <div class="faq-answer" hidden>
+                            <p>Yes. We can review your existing product, identify priorities and work alongside
+                                your team or continue development independently.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-section" id="contact">
+            <div class="contact-inner">
+                <div class="contact-copy">
+                    <p class="contact-eyebrow">Contact us</p>
+                    <h2>Let's build something <span>great.</span></h2>
+                    <p>Tell us what you are planning and we will help turn it into a clear, effective digital product.</p>
+                    <a href="mailto:nexoralabs53@gmail.com" class="contact-email">
+                        nexoralabs53@gmail.com
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+
+                <div class="contact-map">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3404.4841587457777!2d74.3483543!3d31.428335500000006!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391907187252821d%3A0x824e66641a11ac92!2sNexora%20Lab%20-%20Web%20development%20Agency!5e0!3m2!1sen!2s!4v1797336490229!5m2!1sen!2s"
+                        width="600"
+                        height="450"
+                        style="border:0;"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        title="Nexora Lab location">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+
+        <footer class="site-footer" id="footer">
+            <div class="footer-inner">
+                <div class="footer-top">
+                    <div class="footer-brand">
+                        <a class="footer-logo" href="#home" aria-label="Nexora home">
+                            <img src="assest/Logo.png" alt="Nexora Labs">
+                        </a>
+                        <p>A small studio designing and building brands, apps and AI agents.
+                            The same hands from first sketch to launch.</p>
+                    </div>
+
+                    <nav class="footer-column" aria-label="Studio navigation">
+                        <p class="footer-heading">Studio</p>
+                        <a href="#services">Services</a>
+                        <a href="#work">Our work</a>
+                        <a href="#faq">FAQ</a>
+                    </nav>
+
+                    <nav class="footer-column" aria-label="Social links">
+                        <p class="footer-heading">Follow</p>
+                        <a href="https://www.instagram.com/nexoralabs53/reels/" target="_blank" rel="noopener noreferrer">
+                            <span aria-hidden="true">◎</span> Instagram
+                        </a>
+                        <a href="https://www.linkedin.com/in/nexora-labs-886800401/?isSelfProfile=true" target="_blank" rel="noopener noreferrer">
+                            <span aria-hidden="true">in</span> LinkedIn
+                        </a>
+                        <a href="https://github.com/Steverex123" target="_blank" rel="noopener noreferrer">
+                            <svg class="github-icon" aria-hidden="true" viewBox="0 0 24 24">
+                                <path d="M12 .7a11.3 11.3 0 0 0-3.57 22c.57.1.78-.24.78-.54v-2.1c-3.18.69-3.85-1.35-3.85-1.35-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.69.08-.69 1.15.08 1.75 1.18 1.75 1.18 1.02 1.74 2.68 1.24 3.33.95.1-.74.4-1.24.72-1.53-2.54-.29-5.21-1.27-5.21-5.65 0-1.25.44-2.27 1.17-3.07-.12-.29-.51-1.46.11-3.03 0 0 .96-.31 3.12 1.17A10.8 10.8 0 0 1 12 6.02c.97 0 1.93.13 2.84.38 2.16-1.48 3.11-1.17 3.11-1.17.63 1.57.24 2.74.12 3.03.73.8 1.17 1.82 1.17 3.07 0 4.39-2.67 5.36-5.22 5.64.41.36.77 1.07.77 2.15v3.14c0 .3.21.65.79.54A11.3 11.3 0 0 0 12 .7Z"/>
+                            </svg>
+                            GitHub
+                        </a>
+                    </nav>
+
+                    <div class="footer-column footer-contact">
+                        <p class="footer-heading">Say hello</p>
+                        <a href="mailto:nexoralabs53@gmail.com">nexoralabs53@gmail.com</a>
+                        <a href="#contact">Book a call</a>
+                    </div>
+                </div>
+
+                <div class="footer-word" aria-label="Nexora">Nexora</div>
+                <p class="footer-copyright">© 2026 Nexora Labs. All rights reserved.</p>
+            </div>
+        </footer>
+    </main>
+
+
+    <a class="whatsapp-float" href="https://wa.me/923264243320" target="_blank"
+        rel="noopener noreferrer" aria-label="Chat with Nexora Labs on WhatsApp" title="Chat on WhatsApp">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 3.25A12.6 12.6 0 0 0 5.1 22.15L3.4 28.5l6.5-1.7A12.6 12.6 0 1 0 16 3.25Z"
+                fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+            <path d="M11.5 9.4c-.4-.5-.7-.5-1-.5h-.8c-.3 0-.8.1-1.1.5-.4.4-1.4 1.4-1.4 3.4s1.5 4 1.7 4.3c.2.3 2.9 4.6 7.2 6.2 3.6 1.4 4.3 1.1 5 .9.8-.1 2.5-1 2.8-2.1.4-1 .4-1.9.2-2.1-.1-.2-.4-.3-.8-.5l-2.8-1.3c-.4-.2-.7-.2-1 .2-.3.5-1.1 1.4-1.3 1.7-.3.3-.5.3-.9.1-.4-.2-1.8-.7-3.4-2.1-1.3-1.1-2.1-2.5-2.3-2.9-.3-.4 0-.7.2-.9l.7-.8c.2-.3.3-.5.4-.8.1-.3 0-.6-.1-.8l-1.3-2.5Z"
+                fill="currentColor"/>
+        </svg>
+    </a>
+
+    <div class="cursor-dot"></div>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/SplitText.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
