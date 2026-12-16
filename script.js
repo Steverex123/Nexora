@@ -118,6 +118,22 @@ const cursorDot = document.querySelector(".cursor-dot");
 const coarsePointer = window.matchMedia("(hover: none), (pointer: coarse)");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+document.querySelectorAll('a[href="#services"], a[href="#work"], a[href="#about"]')
+    .forEach(link => {
+        link.addEventListener("click", event => {
+            const target = document.querySelector(link.getAttribute("href"));
+            if (!target) {
+                return;
+            }
+
+            event.preventDefault();
+            target.scrollIntoView({
+                behavior: reducedMotion.matches ? "auto" : "smooth",
+                block: "start"
+            });
+        });
+    });
+
 let mouseX = 0;
 let mouseY = 0;
 let cursorX = 0;

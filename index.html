@@ -29,6 +29,7 @@
                 : performance.navigation && performance.navigation.type === 1;
 
             if (isReload) {
+                history.replaceState(null, "", window.location.pathname + window.location.search);
                 window.scrollTo(0, 0);
             }
         });
@@ -307,7 +308,8 @@
                     and engaging video advertisements. From building your online presence to automating customer
                     interactions and creating compelling ads, we turn your ideas into effective digital solutions.
                 </p>
-                <a href="#contact" class="hero-btn primary-btn word-reveal-cta">
+                <a href="https://wa.me/923264243320?text=Hi%2C%20I%27m%20interested%20in%20starting%20a%20project."
+                    class="hero-btn primary-btn word-reveal-cta" target="_blank" rel="noopener noreferrer">
                     Start a Project
                     <span class="btn-arrow">↗</span>
                 </a>
