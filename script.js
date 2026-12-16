@@ -209,44 +209,36 @@ if (spotlightSection && spotlightCards.length &&
 // WORD-BY-WORD STAGGERED REVEAL
 
 const wordRevealText = document.querySelector(".word-reveal-text");
-const wordRevealCta = document.querySelector(".word-reveal-cta");
 
-if (wordRevealText && wordRevealCta) {
-    if (window.gsap && window.ScrollTrigger && window.SplitText &&
-        !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        gsap.registerPlugin(ScrollTrigger, SplitText);
+if (wordRevealText) {
+    const description = wordRevealText.textContent.trim();
+    const words = description.split(/\s+/);
 
-        const splitText = new SplitText(wordRevealText, {
-            type: "words",
-            wordsClass: "split-word",
-            mask: "words"
-        });
+    wordRevealText.setAttribute("aria-label", description);
+    wordRevealText.replaceChildren(...words.flatMap((word, index) => {
+        const wordElement = document.createElement("span");
+        wordElement.className = "word-reveal-word";
+        wordElement.textContent = word;
+        wordElement.setAttribute("aria-hidden", "true");
+        wordElement.style.transitionDelay = `${index * 120}ms`;
 
-        gsap.set(wordRevealCta, { opacity: 0, y: 20 });
+        return index < words.length - 1
+            ? [wordElement, document.createTextNode(" ")]
+            : [wordElement];
+    }));
 
-        gsap.timeline({
-            scrollTrigger: {
-                trigger: ".word-reveal-section",
-                start: "top 78%",
-                once: true
-            }
-        })
-            .from(splitText.words, {
-                yPercent: 120,
-                opacity: 0,
-                duration: 0.75,
-                stagger: 0.055,
-                ease: "power3.out"
-            })
-            .to(wordRevealCta, {
-                opacity: 1,
-                y: 0,
-                duration: 0.5,
-                ease: "power2.out"
-            }, "-=0.15");
+    if (reducedMotion.matches || !("IntersectionObserver" in window)) {
+        wordRevealText.closest(".word-reveal-section").classList.add("is-revealed");
     } else {
-        wordRevealCta.style.opacity = "1";
-        wordRevealCta.style.transform = "none";
+        const revealObserver = new IntersectionObserver(entries => {
+            if (entries.some(entry => entry.isIntersecting)) {
+                wordRevealText.closest(".word-reveal-section").classList.add("is-revealed");
+                revealObserver.disconnect();
+            }
+        }, { threshold: 0.2 });
+
+        wordRevealText.closest(".word-reveal-section").classList.add("is-reveal-ready");
+        revealObserver.observe(wordRevealText);
     }
 }
 

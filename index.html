@@ -15,6 +15,24 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
+    <script>
+        if ("scrollRestoration" in history) {
+            history.scrollRestoration = "manual";
+        }
+
+        window.addEventListener("load", function () {
+            const navigationEntry = performance.getEntriesByType
+                ? performance.getEntriesByType("navigation")[0]
+                : null;
+            const isReload = navigationEntry
+                ? navigationEntry.type === "reload"
+                : performance.navigation && performance.navigation.type === 1;
+
+            if (isReload) {
+                window.scrollTo(0, 0);
+            }
+        });
+    </script>
 </head>
 
 <body class="is-loading">
@@ -97,7 +115,7 @@
         <nav class="mobile-nav">
             <a href="#services"><span>01</span> Services</a>
             <a href="#work"><span>02</span> Our Work</a>
-            <a href="#faq"><span>03</span> About</a>
+            <a href="#about"><span>03</span> About</a>
         </nav>
 
         <a href="#contact" class="mobile-contact">
@@ -448,7 +466,6 @@
     <div class="cursor-dot"></div>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/ScrollTrigger.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/SplitText.min.js"></script>
     <script src="script.js"></script>
 </body>
 
